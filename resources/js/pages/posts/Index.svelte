@@ -30,6 +30,6 @@
             </div>
         {/each}
 
-        <Pagination data={posts} />
+        <Pagination links={posts} />
     {/if}
 </App>

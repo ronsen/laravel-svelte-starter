@@ -4,20 +4,20 @@
     import { Button, buttonVariants } from "@/components/ui/button";
 
     interface Props {
-        data: {
+        links: {
             prev_page_url?: string;
             next_page_url?: string;
         };
     }
 
-    let { data }: Props = $props();
+    let { links }: Props = $props();
 </script>
 
 <div class="text-center mt-6">
     <div class="flex justify-between items-center gap-4">
-        {#if data.prev_page_url}
+        {#if links.prev_page_url}
             <Link
-                href={data.prev_page_url}
+                href={links.prev_page_url}
                 class={buttonVariants({ variant: "outline" })}
                 ><MoveLeft size={16} /></Link
             >
@@ -25,9 +25,9 @@
             <Button disabled><MoveLeft size={16} /></Button>
         {/if}
 
-        {#if data.next_page_url}
+        {#if links.next_page_url}
             <Link
-                href={data.next_page_url}
+                href={links.next_page_url}
                 class={buttonVariants({ variant: "outline" })}
                 ><MoveRight size={16} /></Link
             >
