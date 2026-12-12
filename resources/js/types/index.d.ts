@@ -27,5 +27,4 @@ export type Auth = {
 export type PageProps<T extends Record<string, unknown> = Record<string, unknown>> = T & {
     name: string;
     auth: Auth;
-    flash: string;
 };

@@ -36,12 +36,12 @@
         </div>
     </nav>
 
-    {#if page.props.flash}
+    {#if page.flash.message}
         <div class="grid w-full items-start gap-4 mb-4">
             <Alert.Root>
                 <CircleAlert />
                 <Alert.Description>
-                    {@html page.props.flash}
+                    {@html page.flash.message}
                 </Alert.Description>
             </Alert.Root>
         </div>

@@ -45,7 +45,9 @@ class PostController extends Controller
 
         $post->update($request->only(['title', 'content']));
 
-        return back()->with('message', "<strong>{$post->title}</strong> has been updated.");
+        Inertia::flash('message', "<strong>{$post->title}</strong> has been updated.");
+
+        return back();
     }
 
     public function show(Post $post): Response
@@ -65,6 +67,8 @@ class PostController extends Controller
         $title = $post->title;
         $post->delete();
 
-        return to_route('home')->with('message', "<strong>{$title}</strong> has been deleted.");
+        Inertia::flash('message', "<strong>{$title}</strong> has been deleted.");
+
+        return to_route('home');
     }
 }
